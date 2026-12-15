@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-214-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2141",
+  "ontologySha256": "37635882cea947165b8a8385ce551d20ac7eca60bbcebcf24d59a2498538a073",
+  "ontologyMetadataSha256": "84f8a48cb073d65d7546b8f5ea85234ae5662e186b0d39ce811b848c0199db4f",
+  "sdkTreeSha256": "4c0d386d2769d5cc19238c53fc94474969c1ca0cf437744a4527b4ed17d709b5",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2c0ec12cdccbd1a065691be597489f545ca088dcbf586dbcbe941353e3c1c6d2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e5c0553e90809ae6a6c8ede21545d607632bb9975e3a5390f4f636409d3c5ab5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fb160e8125e431b17d5b37e79477d29a67384e3ff764757d74a2b97224c06eda"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "faa92bf1739b86902023f1b91b2d67082b4ab05777159f409f6fd53a1671009c"
+    },
+    {
+      "path": "sdk/ontology/actions/registerToleranceBand.ts",
+      "sha256": "1c539e8e85b52e22e1715cf834a6ae9b76f30f1691f6c42b27b741e04bf21896"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernanceDecision.ts",
+      "sha256": "91e19a1dcb2d465a5361fb7df5da2f09303aa27fee40933eda3f453985d046b0"
+    },
+    {
+      "path": "sdk/ontology/actions/submitMeasurementProbe.ts",
+      "sha256": "8d2771f9792253d8820cb8bc56991a740c8d6eec566210bcac363c6930f299fa"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleRoboticExecutionGate.ts",
+      "sha256": "225012d32507f3e44de1b94b039075461502795b02f887ef55a74aaecf228dce"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3ccb0bc7e7e535b04e0485488c26166e5c4c822623f507d2927701b025f42095"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a338835adaa57dad54dddd90a7be045ca78d135a3d7fbc664d45ac7f03723acc"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "2bfe627e170635393071f74c38949c72e1ddfbd7f4e82bc7a18682cfdc4aa1ab"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "61ebfbc4859967b292ca7bcd8c9b8e721be1d9fcc68f653f70e779ce77c1b741"
+    },
+    {
+      "path": "sdk/ontology/objects/MeasurementProbe.ts",
+      "sha256": "5d21c74501a82a548bee7d00db43c4ad091a1c86b1681a58d44f9405fb5f7b08"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessDesignRecord.ts",
+      "sha256": "eb07cebb535b9097ea3aa20c01d920c4f112112a0e72abd72891ec1e18759ed9"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticExecutionGate.ts",
+      "sha256": "494ecff262029fc019915559bb6ac6008527943a256e1a1c1e6f6919a6f9618c"
+    },
+    {
+      "path": "sdk/ontology/objects/ToleranceBand.ts",
+      "sha256": "6aec6fa52a7f57bd507763c7a3f5f09da824c61fcf6dc36ffc57264e39c481c4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
