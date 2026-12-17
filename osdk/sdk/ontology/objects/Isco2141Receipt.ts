@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessDesignRecord } from './ProcessDesignRecord.js';
-import type { MeasurementProbe } from './MeasurementProbe.js';
+import type { Isco2141SchemeEntry } from './Isco2141SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ToleranceBand {
+export namespace Isco2141Receipt {
   export type PropertyKeys =
-    | 'bandId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRegistered'
-    | 'lowerSpecLimit'
-    | 'toleranceClass'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'upperSpecLimit'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly measurementProbes: MeasurementProbe.ObjectSet;
-    readonly processDesign: $SingleLinkAccessor<ProcessDesignRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2141SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BandId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bandId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace ToleranceBand {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +70,39 @@ export namespace ToleranceBand {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRegistered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LowerSpecLimit'
+     *   display name: 'ReceiptId'
      */
-    readonly lowerSpecLimit: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ToleranceClass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly toleranceClass: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,47 +112,47 @@ export namespace ToleranceBand {
     /**
      *   property status: active
      *
-     *   display name: 'UpperSpecLimit'
-     */
-    readonly upperSpecLimit: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ToleranceBand, ToleranceBand.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2141Receipt, Isco2141Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ToleranceBand.Props = keyof ToleranceBand.Props,
-  > = $Osdk.Instance<ToleranceBand, OPTIONS, K>;
+    K extends keyof Isco2141Receipt.Props = keyof Isco2141Receipt.Props,
+  > = $Osdk.Instance<Isco2141Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ToleranceBand.Props = keyof ToleranceBand.Props,
+    K extends keyof Isco2141Receipt.Props = keyof Isco2141Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ToleranceBand extends $ObjectTypeDefinition {
+export interface Isco2141Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ToleranceBand';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2141Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ToleranceBand.ObjectSet;
-    props: ToleranceBand.Props;
-    linksType: ToleranceBand.Links;
-    strictProps: ToleranceBand.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ToleranceBand';
-    description: 'Registered tolerance band defining lower and upper specification limits for a process measurement.';
-    displayName: 'Tolerance Band';
+    objectSet: Isco2141Receipt.ObjectSet;
+    props: Isco2141Receipt.Props;
+    linksType: Isco2141Receipt.Links;
+    strictProps: Isco2141Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2141Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2141.';
+    displayName: 'ISCO-2141 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface ToleranceBand extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      measurementProbes: $ObjectMetadata.Link<MeasurementProbe, true>;
-      processDesign: $ObjectMetadata.Link<ProcessDesignRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2141SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BandId'
+       *   display name: 'CanonicalTargetId'
        */
-      bandId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface ToleranceBand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +205,39 @@ export interface ToleranceBand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
+       *   display name: 'OntologyVerificationState'
        */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LowerSpecLimit'
+       *   display name: 'ReceiptId'
        */
-      lowerSpecLimit: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToleranceClass'
+       *   display name: 'RepositoryAnchorId'
        */
-      toleranceClass: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,31 +247,31 @@ export interface ToleranceBand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UpperSpecLimit'
-       */
-      upperSpecLimit: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ToleranceBand';
+    rid: 'ri.Isco2141Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ToleranceBand = {
+export const Isco2141Receipt = {
   type: 'object',
-  apiName: 'ToleranceBand',
+  apiName: 'Isco2141Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ToleranceBand',
+    rid: 'ri.Isco2141Receipt',
   },
-} satisfies ToleranceBand & { internalDoNotUseMetadata: { rid: string } } as ToleranceBand;
+} satisfies Isco2141Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2141Receipt;
