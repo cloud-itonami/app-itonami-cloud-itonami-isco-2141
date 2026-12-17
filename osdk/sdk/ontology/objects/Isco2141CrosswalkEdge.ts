@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ToleranceBand } from './ToleranceBand.js';
+import type { Isco2141ConceptNode } from './Isco2141ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MeasurementProbe {
+export namespace Isco2141CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinBand'
-    | 'measuredValue'
-    | 'probeId'
-    | 'probeSource'
-    | 'probeTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly toleranceBand: $SingleLinkAccessor<ToleranceBand>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2141ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace MeasurementProbe {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace MeasurementProbe {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinBand'
+     *   display name: 'MappingRelation'
      */
-    readonly isWithinBand: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProbeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly probeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProbeSource'
+     *   display name: 'TargetConceptCode'
      */
-    readonly probeSource: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProbeTimestamp'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly probeTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace MeasurementProbe {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MeasurementProbe, MeasurementProbe.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2141CrosswalkEdge, Isco2141CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MeasurementProbe.Props = keyof MeasurementProbe.Props,
-  > = $Osdk.Instance<MeasurementProbe, OPTIONS, K>;
+    K extends keyof Isco2141CrosswalkEdge.Props = keyof Isco2141CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2141CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MeasurementProbe.Props = keyof MeasurementProbe.Props,
+    K extends keyof Isco2141CrosswalkEdge.Props = keyof Isco2141CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MeasurementProbe extends $ObjectTypeDefinition {
+export interface Isco2141CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MeasurementProbe';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2141CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MeasurementProbe.ObjectSet;
-    props: MeasurementProbe.Props;
-    linksType: MeasurementProbe.Links;
-    strictProps: MeasurementProbe.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MeasurementProbe';
-    description: 'A physical measurement event or probe reading taken against a tolerance band.';
-    displayName: 'Measurement Probe';
+    objectSet: Isco2141CrosswalkEdge.ObjectSet;
+    props: Isco2141CrosswalkEdge.Props;
+    linksType: Isco2141CrosswalkEdge.Links;
+    strictProps: Isco2141CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2141CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2141 concepts to external registries.';
+    displayName: 'ISCO-2141 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface MeasurementProbe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      toleranceBand: $ObjectMetadata.Link<ToleranceBand, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2141ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface MeasurementProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface MeasurementProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinBand'
+       *   display name: 'MappingRelation'
        */
-      isWithinBand: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      probeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeSource'
+       *   display name: 'TargetConceptCode'
        */
-      probeSource: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeTimestamp'
+       *   display name: 'TargetSchemeCode'
        */
-      probeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface MeasurementProbe extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MeasurementProbe';
+    rid: 'ri.Isco2141CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MeasurementProbe = {
+export const Isco2141CrosswalkEdge = {
   type: 'object',
-  apiName: 'MeasurementProbe',
+  apiName: 'Isco2141CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MeasurementProbe',
+    rid: 'ri.Isco2141CrosswalkEdge',
   },
-} satisfies MeasurementProbe & { internalDoNotUseMetadata: { rid: string } } as MeasurementProbe;
+} satisfies Isco2141CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2141CrosswalkEdge;
